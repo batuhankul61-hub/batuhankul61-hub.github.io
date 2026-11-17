@@ -58,7 +58,7 @@ export type Phase = "intro" | "overview" | SpotId;
 const VIEWS: Record<Phase, { pos: V3; target: V3 }> = {
   intro: { pos: [0.5, 1.6, 2.2], target: [-0.05, 1.32, 0.1] },
   overview: { pos: [0.0, 1.45, 2.05], target: [-0.05, 1.32, 0.1] },
-  pc: { pos: [0.2, 1.08, 0.78], target: [0.2, 1.06, 0.12] },
+  pc: { pos: [0.2, 1.13, 0.78], target: [0.2, 1.11, 0.12] },
   music: { pos: [-0.5, 1.8, 1.5], target: [-0.45, 1.8, 0] },
   collection: { pos: [-0.28, 1.64, 1.22], target: [-0.28, 1.62, 0.05] },
   games: { pos: [0.9, 1.7, 1.15], target: [1.08, 1.72, 0] },
@@ -410,6 +410,29 @@ function Chair({ p, ry }: { p: V3; ry: number }) {
   );
 }
 
+/**
+ * Phone clipped landscape under the main monitor, running the phonebox dashboard.
+ * The screen is a real capture from the phonebox project (F:/Projeler/phonebox/screenshots).
+ */
+function MonitorPhone({ p }: { p: V3 }) {
+  const screen = photo("phonebox");
+  const w = 0.16;
+  const h = w * (1080 / 2340);
+  return (
+    <group position={p}>
+      <B p={[0, 0, 0]} s={[w + 0.008, h + 0.008, 0.008]} c="#0b0b0d" rough={0.3} gloss={0.6} />
+      <mesh position={[0, 0, 0.0042]}>
+        <planeGeometry args={[w, h]} />
+        <meshBasicMaterial map={screen} color="#d6d6d6" toneMapped={false} />
+      </mesh>
+      {/* Magnetic clip holding it to the bezel */}
+      <B p={[0, h / 2 + 0.006, -0.004]} s={[0.05, 0.008, 0.014]} c="#1b1b1e" rough={0.5} />
+      {/* USB-C cable running down behind the soundbar */}
+      <Tube a={[w / 2 + 0.002, -0.01, -0.003]} b={[w / 2 + 0.03, -0.05, -0.05]} rad={0.0022} c="#e8e8e8" />
+    </group>
+  );
+}
+
 /** Sneaker box with a lid lip and a white end label, stacked under the desk. */
 /** Matching fabric storage bin with a handle slot, for the under-desk shelves. */
 function StorageBin({ p }: { p: V3 }) {
@@ -460,7 +483,7 @@ function Hit({ api, spot, p, s }: { api: SpotApi; spot: SpotId; p: V3; s: V3 }) 
 }
 
 const DOTS: [SpotId, V3][] = [
-  ["pc", [0.2, 1.31, 0.14]],
+  ["pc", [0.2, 1.36, 0.14]],
   ["music", [-0.62, 1.97, 0.06]],
   ["collection", [-0.62, 1.56, 0.12]],
   ["games", [1.08, 1.7, 0.14]],
@@ -598,7 +621,7 @@ function Room({ interactive, labels, screenTitle, screenIcons, onSelect, hover, 
       <Poster p={[-1.08, 1.56]} w={0.26} img="slowrush" aspect={0.721} />
       <Poster p={[-0.62, 1.98]} w={0.39} img="ram" aspect={0.75} />
       <Poster p={[-0.08, 2.16]} w={0.25} img="currents" aspect={0.633} />
-      <Poster p={[-0.05, 1.5]} w={0.31} img="astroworld" aspect={2 / 3} />
+      <Poster p={[-0.05, 1.54]} w={0.31} img="astroworld" aspect={2 / 3} />
       <Poster p={[0.3, 1.56]} w={0.17} img="comic" aspect={0.72} />
       <Poster p={[1.02, 2.3]} w={0.28} img="arctic" aspect={0.675} />
       <Tube a={[0.43, 2.0, 0.008]} b={[0.43, 1.2, 0.008]} rad={0.006} c="#efece6" />
@@ -686,9 +709,9 @@ function Room({ interactive, labels, screenTitle, screenIcons, onSelect, hover, 
 
       {/* Monitors */}
       <Soundbar p={[0.2, 0.8, 0.14]} />
-      <B p={[0.2, 0.86, 0.1]} s={[0.07, 0.07, 0.04]} c="#0c0c0e" />
-      <B p={[0.2, 1.065, 0.12]} s={[0.64, 0.38, 0.025]} c="#0c0c0e" rough={0.35} gloss={0.6} />
-      <mesh position={[0.2, 1.07, 0.1335]}>
+      <MonitorPhone p={[0.2, 0.884, 0.128]} />
+      <B p={[0.2, 1.115, 0.12]} s={[0.64, 0.38, 0.025]} c="#0c0c0e" rough={0.35} gloss={0.6} />
+      <mesh position={[0.2, 1.12, 0.1335]}>
         <planeGeometry args={[0.615, 0.35]} />
         <meshBasicMaterial map={mainScreenTexture(screenTitle, screenIcons)} toneMapped={false} />
       </mesh>
@@ -787,10 +810,10 @@ function Room({ interactive, labels, screenTitle, screenIcons, onSelect, hover, 
       <Chair p={[-0.6, 0, 0.98]} ry={-1.2} />
 
       {/* Click targets */}
-      <Hit api={api} spot="pc" p={[0.2, 1.065, 0.13]} s={[0.66, 0.4, 0.08]} />
+      <Hit api={api} spot="pc" p={[0.2, 1.115, 0.13]} s={[0.66, 0.4, 0.08]} />
       <Hit api={api} spot="music" p={[-0.62, 1.97, 0.03]} s={[0.42, 0.56, 0.05]} />
       <Hit api={api} spot="music" p={[-0.08, 2.14, 0.03]} s={[0.3, 0.4, 0.05]} />
-      <Hit api={api} spot="music" p={[-0.05, 1.5, 0.03]} s={[0.34, 0.46, 0.05]} />
+      <Hit api={api} spot="music" p={[-0.05, 1.54, 0.03]} s={[0.34, 0.46, 0.05]} />
       <Hit api={api} spot="music" p={[-1.08, 1.56, 0.03]} s={[0.3, 0.4, 0.05]} />
       <Hit api={api} spot="music" p={[1.02, 2.32, 0.03]} s={[0.32, 0.43, 0.05]} />
       <Hit api={api} spot="music" p={[0.86, 1.2, 0.07]} s={[0.24, 0.22, 0.1]} />
