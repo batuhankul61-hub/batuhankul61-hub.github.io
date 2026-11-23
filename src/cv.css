@@ -31,7 +31,6 @@ body[data-cv] #root { height: auto; }
 .cv-paper p { margin: 0; }
 
 .cv-head { display: flex; gap: 22px; align-items: center; }
-.cv-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; background: #eee; }
 .cv-head h1 { margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; }
 .cv-title { font-size: 17px; font-weight: 600; color: #333; margin-top: 2px !important; }
 .cv-meta { color: #666; }
@@ -102,7 +101,6 @@ body[data-cv] #root { height: auto; }
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
   }
   .cv-head { gap: 16px; }
-  .cv-avatar { width: 64px; height: 64px; }
   .cv-head h1 { font-size: 21pt; }
   .cv-title { font-size: 12pt; }
   .cv-lead { margin-top: 12px !important; font-size: 10.5pt; }

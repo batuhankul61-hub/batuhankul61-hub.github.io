@@ -33,7 +33,6 @@ export function CvPage({ backHref }: { backHref: string }) {
 
       <article className="cv-paper">
         <header className="cv-head">
-          <img className="cv-avatar" src={c.avatar} alt="" width={84} height={84} />
           <div>
             <h1>{c.name}</h1>
             <p className="cv-title">{c.title}</p>
