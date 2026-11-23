@@ -90,12 +90,43 @@ body[data-cv] #root { height: auto; }
 }
 
 @media print {
-  @page { size: A4; margin: 14mm; }
+  /* Kenar boşluğu 0: tarayıcı üst/alt bilgisi (tarih, URL, sayfa no) basılmaz.
+     Boşluğu kâğıdın kendisi verir; clone ile her sayfada tekrarlanır. */
+  @page { size: A4; margin: 0; }
   body[data-cv] { background: #fff; }
   .cv-bar, .variant-switch { display: none !important; }
   .cv-root { padding: 0; min-height: 0; }
-  .cv-paper { max-width: none; padding: 0; box-shadow: none; border-radius: 0; font-size: 11pt; }
-  .cv-metrics li { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .cv-item, .cv-skills > div { break-inside: avoid; }
-  .cv-paper h2 { break-after: avoid; }
+  .cv-paper {
+    max-width: none; padding: 12mm 15mm; box-shadow: none; border-radius: 0;
+    font-size: 9.6pt; line-height: 1.42;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .cv-head { gap: 16px; }
+  .cv-avatar { width: 64px; height: 64px; }
+  .cv-head h1 { font-size: 21pt; }
+  .cv-title { font-size: 12pt; }
+  .cv-lead { margin-top: 12px !important; font-size: 10.5pt; }
+  .cv-metrics { margin-top: 10px; gap: 8px; }
+  .cv-metrics li { padding: 7px 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cv-metrics b { font-size: 11pt; }
+  .cv-metrics span { font-size: 8pt; }
+  .cv-paper section { margin-top: 14px; }
+  /* Harf aralığı PDF metninde "ED UCATION" gibi kırılmalara yol açıyor; ATS için sıfırla */
+  .cv-paper h2 { letter-spacing: 0; font-size: 10pt; margin-bottom: 6px; padding-bottom: 4px; break-after: avoid; }
+  .cv-paper h3 { font-size: 10.5pt; }
+  .cv-date { font-size: 9pt; }
+  .cv-item + .cv-item { margin-top: 9px; }
+  .cv-paper ul { margin-top: 3px; }
+  .cv-paper li + li { margin-top: 1px; }
+  /* Tek sütun: ATS soldan sağa okurken projeleri birbirine karıştırmasın,
+     tarayıcı da ızgarayı bütün olarak sonraki sayfaya itmesin */
+  .cv-projects { display: block; }
+  .cv-project + .cv-project { margin-top: 7px; }
+  .cv-project .cv-date { font-size: 8.5pt; }
+  .cv-results, .cv-plinks { font-size: 9pt; }
+  .cv-tags, .cv-note { font-size: 8.5pt; }
+  .cv-skills > div { grid-template-columns: 140px 1fr; }
+  .cv-skills > div + div { margin-top: 3px; }
+  .cv-foot { margin-top: 14px; padding-top: 8px; font-size: 8.5pt; }
+  .cv-item, .cv-project, .cv-skills > div { break-inside: avoid; }
 }

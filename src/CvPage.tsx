@@ -83,7 +83,7 @@ export function CvPage({ backHref }: { backHref: string }) {
         <section>
           <h2>{tx("Seçili projeler", "Selected projects")}</h2>
           <div className="cv-projects">
-            {c.projects.map((p) => (
+            {c.projects.filter((p) => !p.cvHide).map((p) => (
               <div key={p.slug} className="cv-project">
                 <div className="cv-row">
                   <h3>{p.title}</h3>
@@ -143,15 +143,9 @@ export function CvPage({ backHref }: { backHref: string }) {
           </dl>
         </section>
 
-        <section className="cv-two">
-          <div>
-            <h2>{tx("Diller", "Languages")}</h2>
-            <p>{c.languages.map((l) => `${l.name} (${l.level})`).join(" · ")}</p>
-          </div>
-          <div>
-            <h2>{tx("Sertifika", "Certification")}</h2>
-            <p>{c.certification}</p>
-          </div>
+        <section>
+          <h2>{tx("Diller", "Languages")}</h2>
+          <p>{c.languages.map((l) => `${l.name} (${l.level})`).join(" · ")}</p>
         </section>
 
         <footer className="cv-foot">

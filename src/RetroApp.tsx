@@ -49,9 +49,13 @@ function Boot({ onStart }: { onStart: () => void }) {
 
   return (
     <div className="boot" onClick={() => done && onStart()}>
-      <a className="boot-cv" href="#cv" onClick={(e) => e.stopPropagation()}>
-        {tx("Acelen mi var? Özgeçmişi doğrudan gör →", "In a hurry? View the resume directly →")}
-      </a>
+      <header className="boot-id">
+        <h1>{content.name}</h1>
+        <p>{content.title}</p>
+        <a className="boot-cv" href="#cv" onClick={(e) => e.stopPropagation()}>
+          {tx("Özgeçmişi doğrudan gör →", "View the resume directly →")}
+        </a>
+      </header>
       <div className="boot-energy" aria-hidden="true">
         <span>{tx("Enerji", "Energy")}</span>
         <b>{tx("Dostu", "Friendly")}</b>

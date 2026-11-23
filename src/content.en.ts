@@ -139,7 +139,7 @@ export function buildContentEn(tr: Content): Content {
       { value: "3–4 h → 30 min", label: "Daily ticket triage at FLO Group" },
       { value: "~800", label: "Stores served by the LLM routing" },
       { value: "0.972", label: "Mario RAG answer accuracy (LLM-as-judge)" },
-      { value: "669 → 320 ms", label: "kavunOS return-to-home time" },
+      { value: "66 / 72", label: "Repair requests ServisDesk routed automatically" },
     ],
     projects: tr.projects.map((p) => {
       const e = projects[p.slug];

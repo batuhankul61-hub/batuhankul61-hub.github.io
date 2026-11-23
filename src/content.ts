@@ -20,6 +20,8 @@ export type Project = {
   repo?: string;
   demo?: string;
   credit?: string;
+  /** true ise sitede görünür ama CV sayfasında (#cv) ve PDF'te listelenmez */
+  cvHide?: boolean;
   /** Logo yoksa kullanılan kısa işaret */
   mark: string;
 };
@@ -59,7 +61,7 @@ const contentTr = {
     { value: "3–4 sa → 30 dk", label: "FLO'da günlük talep ayıklama süresi" },
     { value: "~800", label: "LLM yönlendirmesinin hizmet verdiği mağaza" },
     { value: "0.972", label: "Mario RAG yanıt doğruluğu (LLM-as-judge)" },
-    { value: "669 → 320 ms", label: "kavunOS ana ekrana dönüş süresi" },
+    { value: "66 / 72", label: "ServisDesk'in yükleniciye otomatik yönlendirdiği talep" },
   ],
   projects: [
     {
@@ -253,6 +255,7 @@ const contentTr = {
         { src: "/projects/shots/cast-and-chill-2.jpg", alt: "Boss'lardan düşen kozmetikler" },
       ],
       demo: "/demo/cast-and-chill/index.html",
+      cvHide: true,
       mark: "C&C",
     },
   ] as Project[],

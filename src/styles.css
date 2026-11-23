@@ -44,13 +44,19 @@ body {
   border: 0; padding: 0.15em 1.2em; cursor: pointer;
 }
 .boot-btn:hover, .boot-btn:focus-visible { background: #fff; outline: 2px solid #6fe36f; outline-offset: 3px; }
+/* Kimlik bloğu: İK ilk saniyede adı, unvanı ve CV linkini görsün */
+.boot-id {
+  margin: 0 0 1.2em; padding-bottom: 0.8em;
+  border-bottom: 1px dashed #3a3a3a; max-width: calc(100% - 9em);
+}
+.boot-id h1 { margin: 0; font: inherit; font-size: 1.9em; line-height: 1; color: #fff; }
+.boot-id p { margin: 0.15em 0 0.6em; color: #6fe36f; font-size: 1.1em; }
 .boot-cv {
-  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
-  font-size: 22px; color: #000; background: #6fe36f; padding: 2px 14px;
-  text-decoration: none; white-space: nowrap; z-index: 2;
+  display: inline-block; font-size: 1em; color: #000; background: #6fe36f; padding: 2px 14px;
+  text-decoration: none; position: relative; z-index: 2;
 }
 .boot-cv:hover, .boot-cv:focus-visible { background: #fff; outline: 2px solid #6fe36f; outline-offset: 3px; }
-@media (max-width: 520px) { .boot-cv { font-size: 18px; white-space: normal; width: max-content; max-width: calc(100% - 32px); text-align: center; } }
+@media (max-width: 520px) { .boot-energy { display: none; } .boot-id { max-width: none; margin-top: 4.2em; } .boot-id h1 { font-size: 1.6em; } }
 .cursor { animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
