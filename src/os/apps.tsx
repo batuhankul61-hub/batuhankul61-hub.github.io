@@ -119,6 +119,11 @@ function Projects() {
             <p>
               <i>{p.tagline}</i>
             </p>
+            {p.video && (
+              <figure className="shot sunken">
+                <video key={p.video.src} src={p.video.src} poster={p.video.poster} controls preload="none" playsInline />
+              </figure>
+            )}
             {p.shots && p.shots.length > 0 && (
               <figure className="shot sunken">
                 <img src={p.shots[shot % p.shots.length].src} alt={p.shots[shot % p.shots.length].alt} />

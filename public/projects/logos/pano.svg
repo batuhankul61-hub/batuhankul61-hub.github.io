@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 96 96" role="img" aria-label="Pano">
+  <rect x="6" y="6" width="96" height="96" rx="24" fill="#1C1C1E"/>
+  <rect x="22" y="30" width="36" height="24" rx="6" fill="#FFFFFF"/>
+  <rect x="62" y="30" width="24" height="48" rx="6" fill="#0A84FF"/>
+  <rect x="22" y="62" width="36" height="16" rx="6" fill="#FF9F0A"/>
+</svg>

@@ -122,6 +122,11 @@ function Projects() {
               </div>
             </div>
             <p className="s-tagline">{open.tagline}</p>
+            {open.video && (
+              <figure className="s-shot">
+                <video key={open.video.src} src={open.video.src} poster={open.video.poster} controls preload="none" playsInline />
+              </figure>
+            )}
             {open.shots && open.shots.length > 0 && (
               <figure className="s-shot">
                 <img src={open.shots[shot % open.shots.length].src} alt={open.shots[shot % open.shots.length].alt} />

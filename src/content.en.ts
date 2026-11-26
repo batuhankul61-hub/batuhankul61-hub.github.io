@@ -29,6 +29,25 @@ const projects: Record<string, ProjectText> = {
     results: ["tools", "model providers"],
     shots: ["Kul AI NETCAD install folder: Kur.bat and Claude-Bagla.bat"],
   },
+  pano: {
+    status: "In daily use",
+    tagline: "A launcher for Android car screens like BYD's",
+    description:
+      "A launcher for the screen of a BYD Atto 2 (DiLink 3.0, Android 10), written in Kotlin with Jetpack Compose. It reads speed, gear, battery, range, doors and charging live from the car's data bus, and when there is no data it says \"Preview\" instead of making numbers up. Car column on the left, a large map on the right, climate and app bar at the bottom; it switches to a portrait layout when the screen rotates.",
+    highlights: [
+      "Live vehicle data from the BYD data bus; values without a source are never shown",
+      "Key-free maps with MapLibre + OpenFreeMap, Turkish routing and nearby chargers",
+      "Climate, seat and wheel heating, BYD radio (FM/DAB) and steering wheel buttons",
+      "Its own call card instead of BYD's window, and a bottom strip over other apps",
+      "Optional Gemini Live voice assistant; updates itself from GitHub Releases",
+    ],
+    shots: [
+      "Ufuk layout: car column on the left, map on the right, climate and apps below (emulator, sample data)",
+      "Climate screen: temperature, fan, airflow and seat heating (emulator, sample data)",
+      "Pano on the BYD Atto 2's screen: speed, range and the song playing",
+    ],
+    credit: "Access to the BYD data bus is adapted from ESMER-UI (MIT). Pano is not affiliated with BYD.",
+  },
   kavunos: {
     status: "Open source",
     tagline: "A fast Android TV launcher for 2 GB RAM sticks",

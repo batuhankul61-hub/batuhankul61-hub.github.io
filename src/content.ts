@@ -17,6 +17,8 @@ export type Project = {
   results?: { value: string; label: string }[];
   logo?: string;
   shots?: Shot[];
+  /** Tanıtım videosu; proje sayfasında görsellerin üstünde oynatıcıyla gösterilir */
+  video?: { src: string; poster?: string };
   repo?: string;
   demo?: string;
   credit?: string;
@@ -88,6 +90,33 @@ const contentTr = {
       shots: [{ src: "/projects/netcad/kurulum.png", alt: "Kul AI NETCAD kurulum klasörü: Kur.bat ve Claude-Bagla.bat" }],
       repo: `${GH}/netcad-claude-bridge`,
       mark: "KUL",
+    },
+    {
+      slug: "pano",
+      title: "Pano",
+      year: "2026",
+      status: "Günlük kullanımda",
+      tagline: "BYD gibi Android araç ekranları için launcher",
+      description:
+        "BYD Atto 2'nin (DiLink 3.0, Android 10) ekranı için Kotlin ve Jetpack Compose ile yazdığım bir launcher. Aracın veri yolundan hız, vites, batarya, menzil, kapı ve şarj durumunu canlı okuyor; veri yoksa uydurmuyor, \"Önizleme\" yazıyor. Solda araç sütunu, sağda büyük harita, altta klima ve uygulama çubuğu; ekran dönünce dikey düzene geçiyor.",
+      tags: ["Kotlin", "Jetpack Compose", "Android", "MapLibre", "Gemini Live", "Claude Code"],
+      highlights: [
+        "BYD veri yolundan canlı araç verisi; kaynağı olmayan değer gösterilmiyor",
+        "MapLibre + OpenFreeMap ile anahtarsız harita, Türkçe rota ve yakındaki şarj istasyonları",
+        "Klima, koltuk/direksiyon ısıtma, BYD radyosu (FM/DAB) ve direksiyon tuşları",
+        "Görüşmede BYD penceresi yerine kendi arama kartı; başka uygulama açıkken bile alt şerit",
+        "İsteğe bağlı Gemini Live sesli asistan; GitHub Releases'ten kendini güncelliyor",
+      ],
+      logo: "/projects/logos/pano.svg",
+      video: { src: "/projects/pano/tanitim.mp4", poster: "/projects/pano/poster.jpg" },
+      shots: [
+        { src: "/projects/pano/ana.jpg", alt: "Ufuk düzeni: solda araç sütunu, sağda harita, altta klima ve uygulamalar (emülatör, örnek veri)" },
+        { src: "/projects/pano/klima.jpg", alt: "Klima ekranı: sıcaklık, fan, hava yönü ve koltuk ısıtma (emülatör, örnek veri)" },
+        { src: "/projects/pano/arac.jpg", alt: "BYD Atto 2'nin ekranında Pano: hız, menzil ve çalan müzik" },
+      ],
+      repo: `${GH}/Pano`,
+      credit: "BYD veri yoluna erişim ESMER-UI'den (MIT) uyarlandı. Pano BYD ile bağlantılı değildir.",
+      mark: "PNO",
     },
     {
       slug: "kavunos",

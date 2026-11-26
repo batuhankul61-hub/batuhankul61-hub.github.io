@@ -353,7 +353,8 @@ img.s-avatar { display: block; object-fit: cover; background: var(--pill); }
 .s-pd-head h2 { margin: 0 !important; }
 .s-tagline { font-size: 17px; font-weight: 500; margin: 14px 0 12px; }
 .s-shot { margin: 0 0 14px; }
-.s-shot img { display: block; width: 100%; max-height: 300px; object-fit: contain; border-radius: 12px; background: var(--pill); }
+.s-shot img, .s-shot video { display: block; width: 100%; max-height: 300px; object-fit: contain; border-radius: 12px; background: var(--pill); }
+.s-shot video { max-height: none; aspect-ratio: 16 / 9; background: #000; }
 .s-shot figcaption { margin-top: 6px; text-align: center; }
 .s-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
 .s-dots button { width: 7px; height: 7px; border-radius: 50%; background: var(--text-2) !important; opacity: 0.35; padding: 0; }
