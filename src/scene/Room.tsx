@@ -558,7 +558,7 @@ export function Room({ playerActive, onPlayer }: { playerActive: boolean; onPlay
       <Plant />
       <Cat />
       <Boombox active={playerActive} onOpen={onPlayer} />
-      <FoodBowl position={[-0.52, 0.008, 0.44]} color="#e63946" />
+      <FoodBowl position={[-0.5, DESK_Y, -0.2]} color="#e63946" />
       <Chair />
     </group>
   );
