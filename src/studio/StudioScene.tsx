@@ -843,7 +843,7 @@ export function StudioScene({ phase, onZoom, onPlayer }: { phase: StudioPhase; o
       <Lamp />
       <Cat />
       <Speaker active={phase === "player"} onOpen={onPlayer} />
-      <FoodBowl position={[-0.55, 0.008, 0.4]} color="#f5f5f7" inner="#d97757" tipClass="s-prop-tip" />
+      <FoodBowl position={[-0.5, DESK_Y, -0.2]} color="#f5f5f7" inner="#d97757" tipClass="s-prop-tip" />
       <Shelf />
       <Plants />
     </Canvas>
