@@ -5,8 +5,9 @@ import { type PointerEvent as RPointerEvent, type ReactNode, useEffect, useRef, 
 import { deskText, spotifyUrl } from "@/content/desk";
 import { projects } from "@/content/projects";
 import { type Lang, paths, site, t } from "@/content/site";
+import { GAMES, GAMES_FOLDER, GameBody, type GameId, gameName } from "./games";
 
-type Kind = "projects" | "project" | "demo" | "about" | "contact";
+type Kind = "projects" | "project" | "demo" | "about" | "contact" | "games" | "game";
 type Win = { id: string; kind: Kind; slug?: string; x: number; y: number };
 
 const Glyph = ({ kind, mark, hue }: { kind: "folder" | "file" | "link" | "app"; mark?: string; hue?: number }) => (
@@ -114,13 +115,31 @@ export function DesktopOS({ lang, onClose }: { lang: Lang; onClose: () => void }
   const title = (w: Win) =>
     w.kind === "project" || w.kind === "demo"
       ? `${projects.find((p) => p.slug === w.slug)?.name ?? ""}${w.kind === "demo" ? ` · ${d.screenshots}` : ""}`
-      : w.kind === "projects"
-        ? d.projectsFolder
-        : w.kind === "about"
-          ? d.about
-          : d.contact;
+      : w.kind === "game"
+        ? gameName(w.slug ?? "", lang)
+        : w.kind === "games"
+          ? GAMES_FOLDER[lang]
+          : w.kind === "projects"
+            ? d.projectsFolder
+            : w.kind === "about"
+              ? d.about
+              : d.contact;
 
   const body = (w: Win): ReactNode => {
+    if (w.kind === "game") return <GameBody id={w.slug as GameId} lang={lang} />;
+    if (w.kind === "games")
+      return (
+        <ul className="os-files">
+          {GAMES.map((g) => (
+            <li key={g.id}>
+              <button type="button" className="os-icon" onClick={() => open("game", g.id)}>
+                <Glyph kind="app" mark={g.mark} hue={g.hue} />
+                <span>{g.name[lang]}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      );
     if (w.kind === "projects")
       return (
         <ul className="os-files">
@@ -231,6 +250,12 @@ export function DesktopOS({ lang, onClose }: { lang: Lang; onClose: () => void }
           <button type="button" className="os-icon" onClick={() => open("about")}>
             <Glyph kind="file" mark="txt" />
             <span>{d.about}</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" className="os-icon" onClick={() => open("games")}>
+            <Glyph kind="folder" />
+            <span>{GAMES_FOLDER[lang]}</span>
           </button>
         </li>
         <li>
