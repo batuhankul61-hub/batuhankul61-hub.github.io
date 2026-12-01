@@ -77,3 +77,12 @@ export const IconComputer =({ size = 32 }: P) =>
     <rect x="10" y="22" width="12" height="3" fill="#c2b89c" stroke="#000" strokeWidth="1.5" />
     <rect x="6" y="25" width="20" height="4" fill="#d9d0b8" stroke="#000" strokeWidth="1.5" />
   </>);
+
+export const IconGame = ({ size = 32 }: P) =>
+  svg(size, <>
+    <path d="M7 10h18c3 0 5 3 5 7 0 4-2 8-5 8-2 0-3-2-4-4h-6c-1 2-2 4-4 4-3 0-5-4-5-8 0-4 2-7 5-7z" fill="#c2b89c" stroke="#000" strokeWidth="2" />
+    <rect x="9" y="14" width="2" height="6" fill="#000" />
+    <rect x="7" y="16" width="6" height="2" fill="#000" />
+    <circle cx="21" cy="14" r="1.8" fill="#ef476f" />
+    <circle cx="24" cy="18" r="1.8" fill="#ffd166" />
+  </>);

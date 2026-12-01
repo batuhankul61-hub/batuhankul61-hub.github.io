@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { content, Project } from "../content";
-import { IconComputer, IconDoc, IconFolder, IconHeart, IconMail, IconNote, IconPaint, IconTrash, IconUser, IconWarn } from "./icons";
+import { IconComputer, IconDoc, IconFolder, IconGame, IconHeart, IconMail, IconNote, IconPaint, IconTrash, IconUser, IconWarn } from "./icons";
+import { GamesApp } from "./games/GamesApp";
 import { sfx } from "../sfx";
 import { getLang, tx } from "../i18n";
 
-export type AppId = "about" | "projects" | "resume" | "contact" | "readme" | "trash" | "danger" | "display" | "mycomputer" | "hobbies";
+export type AppId = "about" | "projects" | "resume" | "contact" | "readme" | "trash" | "danger" | "display" | "mycomputer" | "hobbies" | "games";
 
 export type AppCtx = {
   open: (id: AppId) => void;
@@ -503,6 +504,7 @@ export const APPS: AppDef[] = [
   { id: "resume", get title() { return tx("Özgeçmiş.doc - Yazar 98", "Resume.doc - Writer 98"); }, get label() { return tx("Özgeçmiş", "Resume"); }, icon: IconDoc, w: 620, h: 600, desktop: true, render: () => <Resume /> },
   { id: "contact", get title() { return tx("İletişim", "Contact"); }, get label() { return tx("İletişim", "Contact"); }, icon: IconMail, w: 480, h: 520, desktop: true, render: () => <Contact /> },
   { id: "hobbies", get title() { return tx("Hobiler", "Hobbies"); }, get label() { return tx("Hobiler", "Hobbies"); }, icon: IconHeart, w: 500, h: 380, desktop: true, render: () => <Hobbies /> },
+  { id: "games", get title() { return tx("Oyunlar", "Games"); }, get label() { return tx("Oyunlar", "Games"); }, icon: IconGame, w: 560, h: 520, desktop: true, render: () => <GamesApp /> },
   { id: "readme", get title() { return tx("beni_oku.txt - Not Defteri", "read_me.txt - Notepad"); }, get label() { return tx("beni_oku.txt", "read_me.txt"); }, icon: IconNote, w: 480, h: 400, desktop: true, render: () => <Readme /> },
   { id: "display", get title() { return tx("Görünüm Ayarları", "Display Settings"); }, get label() { return tx("Görünüm", "Display"); }, icon: IconPaint, w: 380, h: 380, desktop: true, render: (c) => <Display {...c} /> },
   { id: "trash", get title() { return tx("Geri Dönüşüm Kutusu", "Recycle Bin"); }, get label() { return tx("Çöp Kutusu", "Recycle Bin"); }, icon: IconTrash, w: 440, h: 300, desktop: true, render: (c) => <Trash crash={c.crash} /> },
